@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load jalali_tags %}
+
+{% block content %}
+    <div class="breadcrumb-area breadcrumb-bg">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="breadcrumb-inner text-center">
+                        <h1 class="title split-collab">
+                            جزئیات نمونه کارها
+                        </h1>
+                        <ul class="page-list">
+                            <li class="tmp-breadcrumb-item">
+                                <a href="{% url 'home:index' %}">
+                                    صفحه اصلی
+                                </a>
+                            </li>
+                            <li class="icon">
+                                <i class="fa-solid fa-angle-left">
+                                </i>
+                            </li>
+                            <li class="tmp-breadcrumb-item active">
+                                جزئیات نمونه کارها
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- portfolio details area start -->
+    <div class="inversweb-portfolio-details-area tmp-section-gap">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="inner">
+                        <div class="portfolio-details-list-wrapper">
+                            <div class="thumbnail alignwidth">
+                                <img alt="portfolio" src="{{ portfolio.image.url }}">
+                            </div>
+                            <div class="row mt--40 row--30">
+                                <div class="col-lg-6 mb_md--40">
+                                    <div class="content-left">
+                                        <h2 class="h4 title">
+                                            {{ portfolio.title }}
+                                        </h2>
+                                        <div class="single-list-wrapper">
+                                            <div class="single-list">
+                                                <label>
+                                                    تاریخ:
+                                                </label>
+                                                <span>
+                                                      {{ portfolio.created_date|to_jalali }}
+                                                </span>
+                                            </div>
+                                            <div class="single-list">
+                                                <label>
+                                                    بودجه:
+                                                </label>
+                                                <span>{{ portfolio.fee }}</span>
+                                            </div>
+                                            <div class="single-list">
+                                                <label>
+                                                    دسته:
+                                                </label>
+                                                <span>{{ portfolio.tag.first }}</span>
+                                            </div>
+                                        </div>
+                                        <div class="mt--50">
+                                            <a class="tmp-btn btn-primary radius-round" href="{% url 'home:portfolio' %}">
+                                                مشاهده تمام نمونه کار ها
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 mt_md--30 mt_sm--30">
+                                    <div class="content-right">
+                                        <h3 class="subtitle h5">
+                                            توضیحات
+                                        </h3>
+                                        <div class="description">
+                                            <p class="mb--30">
+                                                {{ portfolio.descriptions }}
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="portfolio-gallery mt--40">
+                            <div class="gallery mt--30">
+                                <div class="thumbnail">
+                                    <img alt="" class="radious-10" src="assets\images\portfolio\portfolio-03.webp">
+                                </div>
+                            </div>
+                            <div class="gallery mt--30">
+                                <div class="thumbnail">
+                                    <img alt="" class="radious-10" src="assets\images\portfolio\portfolio-02.webp">
+                                </div>
+                            </div>
+                            <div class="gallery mt--30">
+                                <div class="thumbnail">
+                                    <img alt="" class="radious-10" src="assets\images\portfolio\portfolio-04.webp">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

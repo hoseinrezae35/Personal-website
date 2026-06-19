@@ -1,0 +1,128 @@
+{% load static %}
+
+<footer class="tmp-footer footer-main position-relative">
+    <div class="tmp-footer-shape">
+    </div>
+    <div class="container">
+        <div class="row">
+            <div class="tmp-footer-wrapper tmp-section-padding tmp-border-bottom gap-5 d-flex justify-content-between">
+                <div class="tmp-footer-left min-fit mr-50">
+                    <a class="tmp-footer-logo mb-1" href="{% url 'home:index' %}">
+                        <img alt="biohub" class="logo-image" height="40" src="{{ profile_tag.logo.url }}"
+                             width="150">
+                    </a>
+                    <h4 class="tmp-footer-mail mt-4 mb-5 d-block">
+                        خلق یک اثر خارق العاده
+                        <a class="hover-moving-primary" href="mailto:mark@example.com">
+                            {{ profile_tag.email }}
+                        </a>
+                    </h4>
+                    <div class="d-flex align-items-center gap-5 mt-40 flex-wrap max-content">
+                        <div class="tmp-social-default md-size tmp-scroll-trigger tmp-fade-in animation-order-5">
+                            <a aria-label="github" class="tmp-social-item"
+                               href="https://github.com/{{ profile_tag.github }}"
+                               target="_blank">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a aria-label="telegram" class="tmp-social-item"
+                               href="https://t.me/{{ profile_tag.tel_id }}"
+                               target="_blank">
+                                <i class="fab fa-telegram"></i>
+                            </a>
+                            <a aria-label="youtube" class="tmp-social-item"
+                               href="https://youtube.com/{{ profile_tag.youtube_id }}"
+                               target="_blank">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                            <a aria-label="instagram" class="tmp-social-item"
+                               href="https://instagram.com/{{ profile_tag.insta_id }}"
+                               target="_blank">
+                                <i class="fab fa-instagram">
+                                </i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="tmp-footer-menus d-flex justify-content-between w-100">
+                    <div class="tmp-widget">
+                        <div class="tmp-widget-title">
+                            <h4>
+                                دسترسی سریع
+                            </h4>
+                        </div>
+                        <div class="tmp-widget-menu">
+                            <ul class="list-unstyled link-hover-animation mb-0 pe-0">
+                                <li>
+                                    <a aria-label="About Me" href="{% url 'home:about' %}">
+                                        درباره من
+                                    </a>
+                                </li>
+                                <li>
+                                    <a aria-label="Adobe XD" href="{% url 'home:contact-me' %}">
+                                        ارتباط با ما
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="tmp-widget">
+                        <div class="tmp-widget-title">
+                            <h4>
+                                منابع
+                            </h4>
+                        </div>
+                        <div class="tmp-widget-menu">
+                            <ul class="list-unstyled link-hover-animation mb-0 pe-0">
+                                <li>
+                                    <a aria-label="Terms of My Service" href="{% url 'home:service' %}">
+                                        شرایط خدمات من
+                                    </a>
+                                </li>
+                                <li>
+                                    <a aria-label="Privacy and Policyl" href="{% url 'home:about' %}">
+                                        حریم خصوصی و سیاست
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="tmp-widget">
+                        <div class="tmp-widget-title">
+                            <h4>
+                                توسعه دهندگان
+                            </h4>
+                        </div>
+                        <div class="tmp-widget-menu">
+                            <ul class="list-unstyled link-hover-animation mb-0 pe-0">
+                                <li>
+                                    <a aria-label="Contact" href="{% url 'home:contact-me' %}">
+                                        با من تماس بگیرید
+                                    </a>
+                                </li>
+                                <li>
+                                    <a aria-label="Management" href="{% url 'home:about' %}">
+                                        مدیریت
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <div class="row justify-content-center w-100 text-center">
+            <div class="tmp-copyright py-6">
+                <p>
+                     کلیه حقوق این سایت متعلق به
+                    <a class="hover-moving-primary" href="{% url 'home:contact-me' %}"
+                       target="_blank">
+                        Paliz web
+                    </a>
+                      میباشد
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>

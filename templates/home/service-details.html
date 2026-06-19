@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+{% block content %}
+    <!-- End Popup Mobile Menu  -->
+    <div class="breadcrumb-area breadcrumb-bg">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="breadcrumb-inner text-center">
+                        <h1 class="title split-collab">
+                            جزئیات خدمات
+                        </h1>
+                        <ul class="page-list">
+                            <li class="tmp-breadcrumb-item">
+                                <a href="{% url 'home:index' %}">
+                                    صفحه اصلی
+                                </a>
+                            </li>
+                            <li class="icon">
+                                <i class="fa-solid fa-angle-left">
+                                </i>
+                            </li>
+                            <li class="tmp-breadcrumb-item active">
+                                جزئیات خدمات
+                            </li>
+                        </ul>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- service details area start -->
+    <div class="service-details-area-wrapper tmp-section-gap inversweb-sticky-panel-1-container">
+        <div class="container">
+            <div class="row row--40">
+                <div class="col-lg-8">
+                    <div class="service-thumnail-wrap">
+                        <img alt="thumnail-img" src="{{ service.image.url }}">
+                    </div>
+                    <h2 class="title split-collab mt--30">
+                        {{ service.title }}
+                    </h2>
+                    <h2 class="title-mini split-collab">
+                        {{ service.brief_descriptions }}
+                    </h2>
+                    <p class="doc-para">
+                        {{ service.descriptions }}
+                    </p>
+                </div>
+                <div class="col-lg-4 mt_md--30">
+                    <div class="signle-side-bar service-list-area sticky-card invonhover inversweb-sticky-panel-1">
+                        <div class="header">
+                            <h3 class="title">
+                                دسته خدمات
+                            </h3>
+                        </div>
+                        {% for srv in services %}
+                            <div class="body">
+                                <a class="single-service" href="{% url 'home:service-detail' pk=srv.pk %}">
+                                    <p class="service-title">
+                                        {{ srv.title }}
+                                    </p>
+                                    <span class="service-icon">
+		                            <i class="fa-solid fa-angle-left"></i>
+                                </span>
+                                </a>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- service details area end -->
+{% endblock %}

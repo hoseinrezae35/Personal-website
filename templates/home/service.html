@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+    <!-- End Popup Mobile Menu  -->
+    <div class="breadcrumb-area breadcrumb-bg">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="breadcrumb-inner text-center">
+                        <h1 class="title split-collab">
+                            خدمات من
+                        </h1>
+                        <ul class="page-list">
+                            <li class="tmp-breadcrumb-item">
+                                <a href="{% url 'home:index' %}">
+                                    صفحه اصلی
+                                </a>
+                            </li>
+                            <li class="icon">
+                                <i class="fa-solid fa-angle-left">
+                                </i>
+                            </li>
+                            <li class="tmp-breadcrumb-item active">
+                                خدمات من
+                            </li>
+                        </ul>
+                        <!-- <div class="circle-1"></div> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- service section -->
+    <section class="tmp-section tmp-section-padding">
+        <div class="container">
+            <div class="row g-5">
+                {% for service in services %}
+                    <div class="col-xl-4 col-lg-6 col-md-6 tmp-scroll-trigger tmp-fade-in animation-order-1">
+                        <div class="service-style-3 text-center" data-bs-target="#exampleModalService"
+                             data-bs-toggle="modal">
+                            <div class="inner">
+                                <h2 class="h5 title mb-4">
+                                    <a aria-label="wordpress" href="{% url 'home:service-detail' pk=service.id %}">
+                                        {{ service.title }}
+                                    </a>
+                                </h2>
+                                <p class="description">
+                                    {{ service.brief_descriptions }}
+                                </p>
+                                <div class="tmp-service-shape">
+                                </div>
+                            </div>
+                            <a class="over-link" href="{% url 'home:service-detail' pk=service.id %}">
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+                <div class="pagination-area mt--40 mb_sm--30">
+                    <ul>
+                        {% if page_obj.has_previous %}
+                            <li>
+                                <a href="?page={{ page_obj.previous_page_number }}">
+                                    <i class="fa-solid fa-arrow-left"></i>
+                                </a>
+                            </li>
+                        {% else %}
+                            <li>
+                                <i class="fa-solid fa-arrow-left"></i>
+                            </li>
+                        {% endif %}
+
+                        {% for num in page_obj.paginator.page_range %}
+                            {% if num == page_obj.number %}
+                                <li class="active">{{ num }}</li>
+                            {% else %}
+                                <li>
+                                    <a href="?page={{ num }}">{{ num }}</a>
+                                </li>
+                            {% endif %}
+                        {% endfor %}
+
+                        {% if page_obj.has_next %}
+                            <li>
+                                <a href="?page={{ page_obj.next_page_number }}">
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+                            </li>
+                        {% else %}
+                            <li>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

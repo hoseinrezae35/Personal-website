@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+    <div class="breadcrumb-area breadcrumb-bg">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="breadcrumb-inner text-center">
+                        <h1 class="title split-collab">
+                            جزئیات مقاله
+                        </h1>
+                        <ul class="page-list">
+                            <li class="tmp-breadcrumb-item">
+                                <a href="{% url 'home:index' %}">
+                                    صفحه اصلی
+                                </a>
+                            </li>
+                            <li class="icon">
+                                <i class="fa-solid fa-angle-left">
+                                </i>
+                            </li>
+                            <li class="tmp-breadcrumb-item active">
+                                جزئیات مقاله
+                            </li>
+                        </ul>
+                        <!-- <div class="circle-1"></div> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- blog details classic start -->
+    <div class="blog-classic-area-wrapper tmp-section-gap">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-8">
+                    <div class="blog-details-left-area">
+                        <div class="thumbnail-top">
+                            <img alt="Corporate_business" src="{{ blog.image.url }}">
+                        </div>
+                        <div class="blog-details-discription">
+                            <div class="blog-classic-tag">
+                                <h2 class="title h4">
+                                    توسط: {{ blog.author }}
+                                </h2>
+                                <ul>
+                                    {% for bl in blog.tag.all %}
+                                        <li>
+                                            <div class="tag-wrap">
+                                                <i class="fa-solid fa-tag">
+                                                </i>
+
+                                                <h3 class="h4 tag-title">
+                                                    {{ bl.title }}
+                                                </h3>
+
+                                            </div>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                            <h3 class="title split-collab">
+                                {{ blog.title }}
+                            </h3>
+                            <p class="disc">
+                                {{ blog.brief_descriptions }}
+                        </div>
+                        <div class="quote-area-blog-details mt--30">
+                            <p class="disc">
+                                {{ blog.descriptions }}
+                            </p>
+                            <h3 class="author">
+                                {{ blog.author }}
+                            </h3>
+                            <span>
+                             <i class="fa-solid fa-quote-right"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

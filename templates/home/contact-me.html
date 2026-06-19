@@ -1,0 +1,242 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+{% block content %}
+    <!-- End Popup Mobile Menu  -->
+    <div class="breadcrumb-area breadcrumb-bg">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="breadcrumb-inner text-center">
+                        <h1 class="title split-collab">
+                            تماس با ما
+                        </h1>
+                        <ul class="page-list">
+                            <li class="tmp-breadcrumb-item">
+                                <a href="{% url 'home:index' %}">
+                                    صفحه اصلی
+                                </a>
+                            </li>
+                            <li class="icon">
+                                <i class="fa-solid fa-angle-left">
+                                </i>
+                            </li>
+                            <li class="tmp-breadcrumb-item active">
+                                تماس با ما
+                            </li>
+                        </ul>
+                        <!-- <div class="circle-1"></div> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="contact-area-wrapper tmp-section-gap">
+        <div class="container">
+            <div class="contact-info-wrap">
+                <div class="row g-5">
+                    <div class="col-lg-4 col-md-6">
+                        <div class="contact-info tmp-scroll-trigger tmp-fade-in animation-order-1">
+                            <div class="contact-icon">
+                                <i class="fa-solid fa-location-dot">
+                                </i>
+                            </div>
+                            <h2 class="h3 title">
+                                آدرس
+                            </h2>
+                            <p class="para">
+                                {{ profile.address }}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="contact-info tmp-scroll-trigger tmp-fade-in animation-order-2">
+                            <div class="contact-icon">
+                                <i class="fa-solid fa-envelope">
+                                </i>
+                            </div>
+                            <h2 class="h3 title">
+                                ایمیل
+                            </h2>
+                            <a href="mailto:{{ profile.email }}">
+                                <p class="para">
+                                    {{ profile.email }}
+                                </p>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="contact-info tmp-scroll-trigger tmp-fade-in animation-order-3">
+                            <div class="contact-icon">
+                                <i class="fa-solid fa-phone">
+                                </i>
+                            </div>
+                            <h2 class="h3 title">
+                                با من تماس بگیر
+                            </h2>
+                            <p class="para">
+                                {{ profile.phone_number }}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Tpm Get In touch start -->
+        <section class="get-in-touch-area tmp-section-gapTop">
+            <div class="container">
+                <div class="contact-get-in-touch-wrap">
+                    <div class="get-in-touch-wrapper tmponhover">
+                        <div class="row g-5 align-items-center">
+                            <div class="col-lg-5">
+                                <div class="section-head text-align-left">
+                                    <div class="section-sub-title tmp-scroll-trigger tmp-fade-in animation-order-1">
+                                       <span class="subtitle">
+                                        تماس بگیرید
+                                       </span>
+                                    </div>
+                                    <p class="description tmp-scroll-trigger tmp-fade-in animation-order-3">
+                                        برای مشاوره ی رایگان و دریافت اطلاعات بیشتر با ما تماس بگیرید
+                                    </p>
+                                    <h2 class="title split-collab tmp-scroll-trigger tmp-fade-in animation-order-2">
+                                        برند خود را با ما ارتقا دهید
+                                    </h2>
+                                </div>
+                            </div>
+                            <div class="row g-5">
+                                <div class="col-lg-7 col-xl-8 invers-arrange-item">
+                                    <div class="contact-form-style-1 tmp-four-side-border color-border-shape-secondary border-gap-40">
+                                        <div class="tmp-left">
+                                        </div>
+                                        <div class="tmp-right">
+                                        </div>
+                                        <div class="tmp-bottom">
+                                        </div>
+                                        <div class="tmp-bottom-right">
+                                        </div>
+                                        <div class="inner text-start">
+                                            <form action="{% url 'home:contact' %}" class="contact-form"
+                                                  id="contact-form"
+                                                  method="post">
+                                                {% csrf_token %}
+                                                <div class="row">
+                                                    <div class="col-lg-6 mb--20">
+                                                        <div class="form-group">
+                                                            <input type="text" name="name" class="form-control"
+                                                                   placeholder="نام شما"
+                                                                   required>
+                                                            <div class="text-danger small mt-1 error-name"></div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-6 mb--30">
+                                                        <div class="form-group">
+                                                            <input type="text" name="phone" class="form-control"
+                                                                   placeholder="تلفن شما"
+                                                                   required>
+                                                            <div class="text-danger small mt-1 error-phone"></div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-12 mb--30">
+                                                        <div class="form-group">
+                                                            <input type="email" name="email" class="form-control"
+                                                                   placeholder="ایمیل شما" required>
+                                                            <div class="text-danger small mt-1 error-email"></div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-12 mb--30">
+                                                        <div class="form-group">
+                                                            <input type="text" name="subject" class="form-control"
+                                                                   placeholder="موضوع"
+                                                                   required>
+                                                            <div class="text-danger small mt-1 error-subject"></div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-12 mb--40">
+                                                        <div class="form-group">
+                                                                <textarea name="message" class="form-control padding-15"
+                                                                placeholder="پیام شما" required rows="10"></textarea>
+                                                            <div class="text-danger small mt-1 error-message"></div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-12">
+                                                        <div class="form-group">
+                                                            <div class="contact-btn">
+                                                                <button class="like-button tmp-btn btn-md hover-icon-reverse radius-round"
+                                                                        type="submit">
+                                                                        <span class="icon-reverse-wrapper">
+                                                                            <span class="btn-text">ارسال پیام</span>
+                                                                            <span class="btn-icon">
+                                                                                <i class="fa-sharp fa-regular fa-arrow-left"></i>
+                                                                            </span>
+                                                                            <span class="btn-icon">
+                                                                                <i class="fa-sharp fa-regular fa-arrow-left"></i>
+                                                                            </span>
+                                                                        </span>
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Tpm Get In touch End -->
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+    <script>
+        $(document).ready(function () {
+            $('#contact-form').on('submit', function (e) {
+                e.preventDefault();
+
+                $.ajax({
+                    url: $(this).attr('action'),
+                    type: 'POST',
+                    data: $(this).serialize(),
+                    success: function (response) {
+                        if (response.success) {
+                            $('#contact-form')[0].reset();
+                            $('.text-danger').empty();
+                            // یا
+                            $('.text-danger').html('');
+
+                            Toastify({
+                                text: response.message,
+                                // ...
+                            }).showToast();
+                        }
+                    },
+                    error: function (xhr) {
+                        if (xhr.status === 400) {
+                            $('.text-danger').text('');
+                            var response = xhr.responseJSON;
+                            if (response && response.errors) {
+                                for (var field in response.errors) {
+                                    $('.error-' + field).text(response.errors[field]);
+                                }
+                            }
+                            Toastify({
+                                text: 'لطفا خطاها را اصلاح کنید',
+                                duration: 3000,
+                                gravity: "top",
+                                position: "left",
+                                style: {
+                                    background: "linear-gradient(135deg, #ff5f6d, #ffc371)",
+                                }
+                            }).showToast();
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+{% endblock %}

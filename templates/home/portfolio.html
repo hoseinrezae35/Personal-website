@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+{% block content %}
+    <!-- End Popup Mobile Menu  -->
+    <div class="breadcrumb-area breadcrumb-bg">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="breadcrumb-inner text-center">
+                        <h1 class="title split-collab">
+                            نمونه کارهای من
+                        </h1>
+                        <ul class="page-list">
+                            <li class="tmp-breadcrumb-item">
+                                <a href="{% url 'home:index' %}">
+                                    صفحه اصلی
+                                </a>
+                            </li>
+                            <li class="icon">
+                                <i class="fa-solid fa-angle-left">
+                                </i>
+                            </li>
+                            <li class="tmp-breadcrumb-item active">
+                                نمونه کارهای من
+                            </li>
+                        </ul>
+                        <!-- <div class="circle-1"></div> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <section class="tmp-section tmp-section-padding" id="portfolio">
+        <div class="container">
+            <div class="row g-5">
+                {% for prt in portfolio %}
+                    <div class="col-lg-6 tmp-scroll-trigger tmp-fade-in animation-order-1 invers-arrange-item">
+                        <div class="portfolio-style-1 tmp-four-side-border color-border-shape-secondary inv-hover-item"
+                             data-bs-target="#exampleModal" data-bs-toggle="modal">
+                            <div class="tmp-left">
+                            </div>
+                            <div class="tmp-right">
+                            </div>
+                            <div class="tmp-bottom">
+                            </div>
+                            <div class="tmp-bottom-right">
+                            </div>
+                            <div class="content">
+                                <div class="inner-content">
+                                    <h2 class="h3 title">
+                                        <a aria-label="title" href="#">
+                                            {{ prt.title }}
+                                            <i class="fa-light fa-arrow-up-right">
+                                            </i>
+                                        </a>
+                                    </h2>
+                                    <p class="description">
+                                        {{ prt.brief_descriptions }}
+                                    </p>
+                                </div>
+                                <div class="d-flex flex-wrap justify-content-between align-items-center mt-4 mb-40 gap-4">
+                                    <div class="d-flex gap-3">
+                                        {% for tag in prt.tag.all %}
+                                            <a aria-label="Design" class="tmp-badge-cat" href="#">
+                                                {{ tag.title }}
+                                            </a>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                                <div class="thumbnail-wrapepr">
+                                    <a class="thumb-img" href="javascript:void(0)">
+                                        <figure class="thumbnail inv-hover-img"
+                                                data-displacement="assets/images/main/stripe.webp" data-intensity="0.2"
+                                                data-speedin="1" data-speedout="1">
+                                            <img alt="" height="390" src="{{ prt.image.url }}" width="565">
+                                        </figure>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+
+                <div class="pagination-area mt--40 mb_sm--30">
+                    <ul>
+                        {% if page_obj.has_previous %}
+                            <li>
+                                <a href="?page={{ page_obj.previous_page_number }}">
+                                    <i class="fa-solid fa-arrow-left"></i>
+                                </a>
+                            </li>
+                        {% else %}
+                            <li>
+                                <i class="fa-solid fa-arrow-left"></i>
+                            </li>
+                        {% endif %}
+
+                        {% for num in page_obj.paginator.page_range %}
+                            {% if num == page_obj.number %}
+                                <li class="active">{{ num }}</li>
+                            {% else %}
+                                <li>
+                                    <a href="?page={{ num }}">{{ num }}</a>
+                                </li>
+                            {% endif %}
+                        {% endfor %}
+
+                        {% if page_obj.has_next %}
+                            <li>
+                                <a href="?page={{ page_obj.next_page_number }}">
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+                            </li>
+                        {% else %}
+                            <li>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

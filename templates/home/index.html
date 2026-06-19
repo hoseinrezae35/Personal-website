@@ -1,0 +1,1021 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load jalali_tags %}
+
+{% block content %}
+    <!-- Start Banner Area  -->
+    <div class="banner-style-1 tmp-hero banner-bg-shape" id="home">
+        <div class="tmp-hero-shape">
+            <div class="tmp-sbl">
+                <img alt="" src="{% static 'images\main\banner\shape-1.svg' %}">
+            </div>
+        </div>
+        <div class="container">
+            <div class="row">
+                <div class="content-wrapper">
+                    <div class="content">
+                        <div class="flex-column tmp-scroll-trigger tmp-fade-in animation-order-1">
+                            <div class="tmp-fsb fsb-2">
+                                <div class="border-left">
+                                </div>
+                                <div class="border-right">
+                                </div>
+                                <h6 class="subtitle color-white">
+                                    به دنیای من خوش آمدید
+                                </h6>
+                            </div>
+                        </div>
+                        <h1 class="title mt-30 mb-30 tmp-scroll-trigger tmp-fade-in animation-order-2">
+                            <span class="h2 d-xl-block d-lg-block fw-bold">
+                             سلام من
+                            </span>
+                            <span class="d-xl-block color-white">{{ profile.fullname }}</span>
+                            <span class="header-caption">
+                             <span class="cd-headline clip is-full-width">
+                              <span class="cd-words-wrapper">
+                               <b class="is-visible theme-gradient">
+                                توسعه دهنده
+                               </b>
+                               <b class="is-hidden theme-gradient">
+                                طراح سایت
+                               </b>
+                               <b class="is-hidden theme-gradient">
+                                برنامه نویس
+                               </b>
+                              </span>
+                             </span>
+                            </span>
+                            <br>
+                            هستم.
+                        </h1>
+                        <p class="description tmp-scroll-trigger tmp-fade-in animation-order-3">
+                            {{ profile.biography }}
+                        </p>
+                        <div class="d-flex align-items-center gap-5 mt-40 flex-wrap max-content">
+                            <div class="tmp-social-default md-size tmp-scroll-trigger tmp-fade-in animation-order-5">
+                                <a aria-label="github" class="tmp-social-item"
+                                   href="https://github.com/{{ profile.github }}"
+                                   target="_blank">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                                <a aria-label="telegram" class="tmp-social-item"
+                                   href="https://t.me/{{ profile.tel_id }}"
+                                   target="_blank">
+                                    <i class="fab fa-telegram"></i>
+                                </a>
+                                <a aria-label="youtube" class="tmp-social-item"
+                                   href="https://youtube.com/{{ profile.youtube_id }}"
+                                   target="_blank">
+                                    <i class="fab fa-youtube"></i>
+                                </a>
+                                <a aria-label="instagram" class="tmp-social-item"
+                                   href="https://instagram.com/{{ profile.insta_id }}"
+                                   target="_blank">
+                                    <i class="fab fa-instagram">
+                                    </i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="thumbnail-wrapper">
+                        <div class="tmp-hero-image">
+                            <div class="tmp-hero-shape">
+                                <div class="tmp-shape-top">
+                                </div>
+                                <div class="tmp-siback">
+                                    <img alt="shape images" src="{% static 'images\main\banner\shape-3.svg' %}">
+                                </div>
+                                <div class="tmp-sibackimage">
+                                    <img alt="shape images" src="{% static 'images\main\banner\shape-2.svg' %}">
+                                </div>
+                            </div>
+                            <div class="thumbnail">
+                                <img alt="banner images" class="tmp-scroll-trigger tmp-fade-in animation-order-2"
+                                     src="{{ profile.image.url }}">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Banner Area  -->
+    <!-- service section -->
+    <section class="tmp-section bg-color-secondary-alt modern-service-style tmp-section-gap" id="service">
+        <div class="tmp-section-overlay">
+        </div>
+        <div class="container">
+            <!-- Start Section Title  -->
+            <div class="row justify-content-center">
+                <div class="col-lg-12">
+                    <div class="tmp-section-content mb--60 text-center">
+                        <div class="tmp-fsb tmp-scroll-trigger tmp-fade-in animation-order-1">
+                            <div class="border-left">
+                            </div>
+                            <div class="border-right">
+                            </div>
+                            <h2 class="subtitle h6">
+                                خدمات تخصصی من
+                            </h2>
+                        </div>
+                        <h2 class="tmp-section-title fw-bold mt-4 mb-4 tmp-scroll-trigger tmp-fade-in animation-order-2">
+                            کارهایی که من انجام می دهم
+                        </h2>
+                        <p class="tmp-section-desc mx-auto tmp-scroll-trigger tmp-fade-in animation-order-3">
+                            {{ profile.services_text }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <!-- End Section Title  -->
+            <div class="row g-5">
+                {% for service in services %}
+                    <div class="col-xl-4 col-lg-6 col-md-6 tmp-scroll-trigger tmp-fade-in animation-order-1">
+                        <div class="service service-style-1 service-card tmp-four-side-border"
+                             data-bs-target="#exampleModalService" data-bs-toggle="modal">
+                            <div class="inner">
+                                <div class="tmp-left">
+                                </div>
+                                <div class="tmp-right">
+                                </div>
+                                <div class="tmp-bottom">
+                                </div>
+                                <div class="tmp-bottom-right">
+                                </div>
+                                <div class="card-body">
+                                    <div class="tmp-card-icon">
+                                        <img alt="Web Development" src="{{ service.image.url }}">
+                                    </div>
+                                    <h3 class="h4 tmp-card-title">
+                                        <a aria-label="Web Development"
+                                           href="{% url 'home:service-detail' pk=service.pk %}">
+                                            {{ service.title }}
+                                        </a>
+                                    </h3>
+                                    <p class="tmp-card-desc">
+                                        {{ service.brief_descriptions }}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="row">
+                <div class="col-lg-12 mt-5">
+                    <div class="service-style-1 service-slider tmp-four-side-border">
+                        <div class="tmp-left">
+                        </div>
+                        <div class="tmp-right">
+                        </div>
+                        <div class="tmp-bottom">
+                        </div>
+                        <div class="tmp-bottom-right">
+                        </div>
+                        <div class="card-body">
+                            <div class="tmp-service-slider overflow-hidden">
+                                <div class="swiper-wrapper slide-transtion">
+                                    <!-- single slide -->
+                                    {% for service in services %}
+                                        <div class="swiper-slide">
+                                            <div class="tmp-small-card">
+                                                <div class="tmp-small-card-icon">
+                                                    <img alt="personal portfolio image"
+                                                         src="{{ service.image.url }}">
+                                                </div>
+                                                <h4 class="h5 tmp-small-card-title">
+                                                    {{ service.title }}
+                                                </h4>
+                                            </div>
+                                        </div>
+                                    {% endfor %}
+                                    <!-- single slide end -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- service section end -->
+    <!-- work section -->
+    <section class="tmp-section tmp-section-gap" id="portfolio">
+        <div class="container">
+            <!-- Start Section Title  -->
+            <div class="row justify-content-center">
+                <div class="col-lg-12">
+                    <div class="tmp-section-content mb--60 text-center">
+                        <div class="tmp-fsb tmp-scroll-trigger tmp-fade-in animation-order-1">
+                            <div class="border-left">
+                            </div>
+                            <div class="border-right">
+                            </div>
+                            <h2 class="h6 subtitle color-secondary">
+                                نمونه کارها
+                            </h2>
+                        </div>
+                        <h2 class="tmp-section-title fw-bold mt-4 mb-4 tmp-scroll-trigger tmp-fade-in animation-order-2">
+                            نمونه کارهای من
+                        </h2>
+                        <p class="tmp-section-desc mx-auto tmp-scroll-trigger tmp-fade-in animation-order-3">
+                            {{ profile.portfolio }}
+                    </div>
+                </div>
+            </div>
+            {% for po in portfolio %}
+
+            {% endfor %}
+            <!-- End Section Title  -->
+
+            <div class="row g-5 invers-arrange-container">
+                {% for prt in portfolio %}
+                    <div class="col-lg-6 tmp-scroll-trigger tmp-fade-in animation-order-1 invers-arrange-item">
+                        <div class="portfolio-style-1 tmp-four-side-border color-border-shape-secondary inv-hover-item"
+                             data-bs-target="#exampleModal" data-bs-toggle="modal">
+                            <div class="tmp-left">
+                            </div>
+                            <div class="tmp-right">
+                            </div>
+                            <div class="tmp-bottom">
+                            </div>
+                            <div class="tmp-bottom-right">
+                            </div>
+                            <div class="content">
+                                <div class="inner-content">
+                                    <h3 class="h3 title">
+                                        <a aria-label="title" href="{% url 'home:portfolio-detail' pk=prt.pk %}">
+                                            {{ prt.title }}
+                                            <i class="fa-light fa-arrow-up-right">
+                                            </i>
+                                        </a>
+                                    </h3>
+                                    <p class="description">
+                                        {{ prt.brief_descriptions }}
+                                    </p>
+                                </div>
+                                <div class="d-flex flex-wrap justify-content-between align-items-center mt-4 mb-40 gap-4">
+
+                                    <div class="d-flex gap-3">
+                                        {% for tag in prt.tag.all %}
+                                            <a aria-label="Design" class="tmp-badge-cat">
+                                                {{ tag.title }}
+                                            </a>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                                <div class="thumbnail-wrapepr">
+                                    <a class="thumb-img" href="{% url 'home:portfolio-detail' pk=prt.pk %}">
+                                        <figure class="thumbnail inv-hover-img"
+                                                data-displacement=""
+                                                data-intensity="0.2"
+                                                data-speedin="1" data-speedout="1">
+                                            <img alt="" height="390" src="{{ prt.image.url }}"
+                                                 width="565">
+                                        </figure>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+
+            </div>
+        </div>
+    </section>
+    <!-- work section end -->
+    <!-- resume section -->
+    <section class="tmp-section bg-color-secondary-alt modern-service-style tmp-section-gap main-resume" id="resume">
+        <div class="tmp-section-overlay to-top">
+        </div>
+        <div class="container">
+            <!-- Start Section Title  -->
+            <div class="row justify-content-center">
+                <div class="col-lg-12">
+                    <div class="tmp-section-content mb--60 text-center">
+                        <div class="tmp-fsb tmp-scroll-trigger tmp-fade-in animation-order-1">
+                            <div class="border-left">
+                            </div>
+                            <div class="border-right">
+                            </div>
+                            <h2 class="subtitle h6">
+                                {{ profile.work_experience }} سال تجربه
+                            </h2>
+                        </div>
+                        <h2 class="tmp-section-title fw-bold mt-4 mb-4 tmp-scroll-trigger tmp-fade-in animation-order-2">
+                            رزومه من
+                        </h2>
+                        <p class="tmp-section-desc mx-auto tmp-scroll-trigger tmp-fade-in animation-order-3">
+                            {{ profile.resume_text }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <!-- End Section Title  -->
+            <div class="row g-5">
+                <div class="col-lg-6 col-xl-4 tmp-scroll-trigger tmp-fade-in animation-order-3">
+
+                    <div class="resume-style-1 tmp-four-side-border border-gap-40">
+                        <div class="tmp-left">
+                        </div>
+                        <div class="tmp-right">
+                        </div>
+                        <div class="tmp-bottom">
+                        </div>
+                        <div class="tmp-bottom-right">
+                        </div>
+                        <div class="resume-inner-content text-start">
+                            <div class="tmp-skill-full-inner">
+                                <h3 class="main-title">
+                                    تجربه شغلی
+                                </h3>
+                                <div class="row tmp-resume">
+                                    {% for job in jobs %}
+                                        <div class="content">
+                                            <div class="tmp-skill-single position-relative">
+                                                <div class="time-and-grade">
+                                                     <span class="time">
+                                                      {{ job.az_key }}-{{ job.ta_key }}
+                                                     </span>
+                                                    <span class="skill-grade">
+                                                      {{ job.disagreement }} سال
+                                                     </span>
+                                                </div>
+                                                <h4 class="title h5">
+                                                    {{ job.title }}
+                                                </h4>
+                                                <p class="subtitle">
+                                                    {{ job.brief_descriptions }}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-xl-4 col-xxl-3 tmp-scroll-trigger tmp-fade-in animation-order-4">
+                    <div class="resume-style-1 tmp-four-side-border border-gap-40">
+                        <div class="tmp-left"></div>
+                        <div class="tmp-right"></div>
+                        <div class="tmp-bottom"></div>
+                        <div class="tmp-bottom-right"></div>
+                        <div class="resume-inner-content text-start">
+                            <div class="tmp-skill-full-inner">
+                                <h3 class="main-title">
+                                    تماس بگیرید
+                                </h3>
+                                <div class="row tmp-interview flex-column gap-4">
+
+                                    <!-- تلگرام -->
+                                    <div class="d-flex gap-3 align-items-center">
+                                        <div class="tmp-ivi">
+                                            <i class="bi bi-telegram fs-1" style="color: #26A5E4;"></i>
+                                        </div>
+                                        <div class="tmp-ivi-content d-flex align-items-start flex-column">
+                                            <h4 class="h6 tmp-ivi-title fw-bold mb-0">
+                                                <a href="https://t.me/{{ profile.tel_id }}" target="_blank"
+                                                   style="color: inherit; text-decoration: none;">تلگرام</a>
+                                            </h4>
+                                        </div>
+                                    </div>
+
+                                    <!-- اینستاگرام -->
+                                    <div class="d-flex gap-3 align-items-center">
+                                        <div class="tmp-ivi">
+                                            <i class="bi bi-instagram fs-1" style="color: #E4405F;"></i>
+                                        </div>
+                                        <div class="tmp-ivi-content d-flex align-items-start flex-column">
+                                            <h4 class="h6 tmp-ivi-title fw-bold mb-0">
+                                                <a href="https://instagram.com/{{ profile.insta_id }}" target="_blank"
+                                                   style="color: inherit; text-decoration: none;">اینستاگرام</a>
+                                            </h4>
+                                        </div>
+                                    </div>
+
+                                    <!-- یوتیوب -->
+                                    <div class="d-flex gap-3 align-items-center">
+                                        <div class="tmp-ivi">
+                                            <i class="bi bi-youtube fs-1" style="color: #FF0000;"></i>
+                                        </div>
+                                        <div class="tmp-ivi-content d-flex align-items-start flex-column">
+                                            <h4 class="h6 tmp-ivi-title fw-bold mb-0">
+                                                <a href="https://youtube.com/{{ profile.youtube_id }}" target="_blank"
+                                                   style="color: inherit; text-decoration: none;">یوتیوب</a>
+                                            </h4>
+                                        </div>
+                                    </div>
+                                    <!-- گیت‌هاب -->
+                                    <div class="d-flex gap-3 align-items-center">
+                                        <div class="tmp-ivi">
+                                            <i class="fab fa-github fa-2x"></i>
+                                        </div>
+                                        <div class="tmp-ivi-content d-flex align-items-start flex-column">
+                                            <h4 class="h6 tmp-ivi-title fw-bold mb-0">
+                                                <a href="https://github.com/{{ profile.github }}"
+                                                   target="_blank">گیت‌هاب</a>
+                                            </h4>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-xl-4 col-xxl-5 tmp-scroll-trigger tmp-fade-in animation-order-5">
+                    <div class="resume-style-1 tmp-four-side-border border-gap-40">
+                        <div class="tmp-left">
+                        </div>
+                        <div class="tmp-right">
+                        </div>
+                        <div class="tmp-bottom">
+                        </div>
+                        <div class="tmp-bottom-right">
+                        </div>
+                        <div class="resume-inner-content text-start">
+                            <div class="tmp-skill-full-inner">
+                                <h3 class="main-title">
+                                    مهارت های حرفه ای
+                                </h3>
+                                <div class="row tmp-skill-progress flex-column gap-20">
+                                    <!-- single progress -->
+                                    <div class="d-flex flex-column">
+                                        <div class="tmp-progress w-100">
+                                            <h4 class="h6 tmp-title">
+                                                پایتون
+                                            </h4>
+                                            <div aria-label="Basic example" aria-valuemax="100" aria-valuemin="0"
+                                                 aria-valuenow="80"
+                                                 class="progress progress-bar-animated" role="progressbar">
+                                                <div class="progress-bar wow fadeInRight" style="width: 85%">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- end single progress -->
+                                    <!-- single progress -->
+                                    <div class="d-flex flex-column">
+                                        <div class="tmp-progress w-100">
+                                            <h4 class="h6 tmp-title">
+                                                جنگو
+                                            </h4>
+                                            <div aria-label="Basic example" aria-valuemax="100" aria-valuemin="0"
+                                                 aria-valuenow="90"
+                                                 class="progress progress-bar-animated" role="progressbar">
+                                                <div class="progress-bar wow fadeInRight" style="width: 85%">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- end single progress -->
+                                    <!-- single progress -->
+                                    <div class="d-flex flex-column">
+                                        <div class="tmp-progress w-100">
+                                            <h4 class="h6 tmp-title">
+                                                وردپرس
+                                            </h4>
+                                            <div aria-label="Basic example" aria-valuemax="100" aria-valuemin="0"
+                                                 aria-valuenow="70"
+                                                 class="progress progress-bar-animated" role="progressbar">
+                                                <div class="progress-bar wow fadeInRight" style="width: 65%">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex flex-column">
+                                        <div class="tmp-progress w-100">
+                                            <h4 class="h6 tmp-title">
+                                                جاوااسکریپت
+                                            </h4>
+                                            <div aria-label="Basic example" aria-valuemax="100" aria-valuemin="0"
+                                                 aria-valuenow="80"
+                                                 class="progress progress-bar-animated" role="progressbar">
+                                                <div class="progress-bar wow fadeInRight" style="width: 65%">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex flex-column">
+                                        <div class="tmp-progress w-100">
+                                            <h4 class="h6 tmp-title">
+                                                فوتوشاپ
+                                            </h4>
+                                            <div aria-label="Basic example" aria-valuemax="100" aria-valuemin="0"
+                                                 aria-valuenow="80"
+                                                 class="progress progress-bar-animated" role="progressbar">
+                                                <div class="progress-bar wow fadeInRight" style="width: 60%">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- end single progress -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-xl-2 col-md-4 col-sm-3 col-12 order-md-1 order-sm-1 tmp-scroll-trigger tmp-fade-in animation-order-6">
+                    <div class="resume-style-1">
+                        <div class="resume-inner-content">
+                            <h2 class="h6 fw-bold text-center">
+                                مهارت ها روشن است
+                            </h2>
+
+                            <div class="tmp-skill-marque">
+                                <div class="single-marque">
+                                    {% for service in services %}
+                                        <div class="tmp-skill-marque-single figma">
+                                            <img alt="" src="{{ service.image.url }}">
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-12 col-xl-7 tmp-scroll-trigger tmp-fade-in animation-order-7">
+                    <div class="resume-style-1 tmp-four-side-border border-gap-40">
+                        <div class="tmp-left">
+                        </div>
+                        <div class="tmp-right">
+                        </div>
+                        <div class="tmp-bottom">
+                        </div>
+                        <div class="tmp-bottom-right">
+                        </div>
+                        <div class="resume-inner-content text-start">
+                            <div class="tmp-funfact">
+                                <div class="tmp-funfact-single">
+                                    <h2 class="fw-bold">
+                                        <span class="counter">{{ profile.complete_projects }}</span>+</h2>
+                                    <p>
+                                        پروژه های کامل
+                                    </p>
+                                </div>
+                                <div class="tmp-funfact-single">
+                                    <h2 class="fw-bold">
+                                        <span class="counter">{{ profile.s_customers }}</span>+</h2>
+                                    <p>
+                                        مشتریان راضی
+                                    </p>
+                                </div>
+                                <div class="tmp-funfact-single">
+                                    <h2 class="fw-bold">
+                                        <span class="counter">{{ profile.work_experience }}</span>+ سال </h2>
+                                    <p>
+                                        تجربه ی کاری
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- resume section end -->
+    <!-- review section -->
+    <section class="tmp-section tmp-section-gap" id="testimonial">
+        <div class="container">
+            <!-- Start Section Title  -->
+            <div class="row justify-content-center">
+                <div class="col-lg-12">
+                    <div class="tmp-section-content mb--60 text-center tmp-scroll-trigger tmp-fade-in animation-order-1">
+                        <div class="tmp-fsb">
+                            <div class="border-left">
+                            </div>
+                            <div class="border-right">
+                            </div>
+                            <h2 class="subtitle h6">
+                                نظرات مشتریان من
+                            </h2>
+                        </div>
+                        <h2 class="tmp-section-title fw-bold mt-4 mb-4 tmp-scroll-trigger tmp-fade-in animation-order-2">
+                            مشتریان من
+                        </h2>
+                        <p class="tmp-section-desc mx-auto tmp-scroll-trigger tmp-fade-in animation-order-3">
+                            پایه و اساس پیشرفت در هر کسب و کاری دریافت بازخورد از مشتریان میباشد
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <!-- End Section Title  -->
+        </div>
+        <div class="marque mb--30">
+            <div class="tmp-main-review tmp-top-marque d-flex gap-5">
+                {% for comment in comments_a %}
+                    <!-- single review -->
+                    <div class="testimonial-style-1 tmp-four-side-border color-border-shape-secondary">
+                        <div class="tmp-left">
+                        </div>
+                        <div class="tmp-right">
+                        </div>
+                        <div class="tmp-bottom">
+                        </div>
+                        <div class="tmp-bottom-right">
+                        </div>
+                        <div class="card-body text-start">
+                            <div class="quote">
+                                <i class="fa-solid fa-quote-left">
+                                </i>
+                            </div>
+                            <div class="review-hover">
+                            </div>
+                            <div class="tmp-review-content">
+                                <div class="tmp-review-rating">
+                                    <i class="fa-solid fa-star">
+                                    </i>
+                                    <i class="fa-solid fa-star">
+                                    </i>
+                                    <i class="fa-solid fa-star">
+                                    </i>
+                                    <i class="fa-solid fa-star">
+                                    </i>
+                                    <i class="fa-solid fa-star">
+                                    </i>
+                                </div>
+                                <h3 class="h6 review-text">
+                                    {{ comment.comment }}
+                                </h3>
+                                <div class="testimonial-info">
+                                    <div class="thumbnail">
+                                        <figure>
+                                            <img alt="" src="{{ comment.profile.url }}">
+                                        </figure>
+                                    </div>
+                                    <div class="author-content d-flex flex-column align-items-start">
+                                        <h4 class="h6 author-name">
+                                            {{ comment.full_name }}
+                                        </h4>
+                                        <span class="designation">{{ comment.job }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- single review end -->
+                {% endfor %}
+
+            </div>
+        </div>
+        <div class="marque">
+            <div class="tmp-main-review tmp-bottom-marque d-flex gap-5">
+                <!-- single review -->
+                {% for comment in comments_b %}
+                    <div class="testimonial-style-1 tmp-four-side-border color-border-shape-secondary">
+                        <div class="tmp-left">
+                        </div>
+                        <div class="tmp-right">
+                        </div>
+                        <div class="tmp-bottom">
+                        </div>
+                        <div class="tmp-bottom-right">
+                        </div>
+                        <div class="card-body text-start">
+                            <div class="review-hover">
+                            </div>
+                            <div class="quote">
+                                <i class="fa-solid fa-quote-left">
+                                </i>
+                            </div>
+                            <div class="tmp-review-content">
+                                <div class="tmp-review-rating">
+                                    <i class="fa-solid fa-star">
+                                    </i>
+                                    <i class="fa-solid fa-star">
+                                    </i>
+                                    <i class="fa-solid fa-star">
+                                    </i>
+                                    <i class="fa-solid fa-star">
+                                    </i>
+                                    <i class="fa-solid fa-star">
+                                    </i>
+                                </div>
+                                <h3 class="h6 review-text">
+                                    {{ comment.comment }}
+                                </h3>
+                                <div class="testimonial-info">
+                                    <div class="thumbnail">
+                                        <figure>
+                                            <img alt="" src="{{ comment.profile.url }}">
+                                        </figure>
+                                    </div>
+                                    <div class="author-content d-flex flex-column align-items-start">
+                                        <h4 class="h6 author-name">
+                                            {{ comment.full_name }}
+                                        </h4>
+                                        <span class="designation">{{ comment.job }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- single review end -->
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    <!-- review section end -->
+    <!-- blog section -->
+    <section class="tmp-section tmp-section-gapBottom" id="blog">
+        <div class="container">
+            <!-- Start Section Title  -->
+            <div class="row justify-content-center">
+                <div class="col-lg-12">
+                    <div class="tmp-section-content mb--60 text-center">
+                        <div class="tmp-fsb tmp-scroll-trigger tmp-fade-in animation-order-1">
+                            <div class="border-left">
+                            </div>
+                            <div class="border-right">
+                            </div>
+                            <h2 class="h6 subtitle color-secondary">
+                                پست اخیر من
+                            </h2>
+                        </div>
+                        <h2 class="tmp-section-title fw-bold mt-4 mb-4 tmp-scroll-trigger tmp-fade-in animation-order-2">
+                            پست اخیر
+                        </h2>
+                        <p class="tmp-section-desc mx-auto tmp-scroll-trigger tmp-fade-in animation-order-3">
+                            {{ profile.blog_text }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <!-- End Section Title  -->
+            <div class="row g-5 invers-arrange-container">
+                <!-- single blog item -->
+                {% for blog in blogs %}
+                    <div class="col-lg-6 tmp-scroll-trigger">
+                        <div class="blog-style-1 tmp-four-side-border color-border-shape-secondary inv-hover-item"
+                             data-bs-target="#blogModal" data-bs-toggle="modal">
+                            <div class="tmp-left">
+                            </div>
+                            <div class="tmp-right">
+                            </div>
+                            <div class="tmp-bottom">
+                            </div>
+                            <div class="tmp-bottom-right">
+                            </div>
+                            <div class="inner">
+                                <div class="content">
+                                    <div class="d-flex flex-wrap justify-content-between align-items-center my-5 gap-4">
+                                        <div class="d-flex gap-3 flex-wrap">
+                                            {% for tag in blog.tag.all %}
+                                                <a aria-label="App Development" class="tmp-badge-cat cat-two">
+                                                    {{ tag.title }}
+                                                </a>
+                                            {% endfor %}
+                                        </div>
+                                        <div class="blog-read-time"><span class="tmp-blog-time"><i
+                                                class="fa-light fa-clock"></i> {{ blog.time }} دقیقه مطالعه </span>
+                                        </div>
+                                    </div>
+                                    <h3 class="h4 title">
+                                        <a aria-label="title" class="invers-hover-link" href="{% url 'home:blog-detail' pk=blog.pk %}">
+                                            {{ blog.brief_descriptions }}
+                                            <i class="fa-light fa-arrow-up-right">
+                                            </i>
+                                        </a>
+                                    </h3>
+                                    <p class="description">
+                                        {{ blog.descriptions }}
+                                    </p>
+                                </div>
+                                <ul class="blog-meta">
+                                    <li class="author-info">
+                                        <img alt="author" src="{{ blog.profile.url }}">
+                                        <a aria-label="author" class="author-name">
+                                            {{ blog.author }}
+                                        </a>
+                                    </li>
+                                    <li class="blog-date">
+                                        <i class="fa-light fa-calendar">
+                                        </i>
+                                        {{ blog.created_date|to_jalali }}
+                                    </li>
+                                </ul>
+                                <div class="modern-blur-action">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+                <!-- end single blog item -->
+            </div>
+        </div>
+    </section>
+    <!-- blog section end -->
+    <!-- contact section -->
+    <section class="tmp-section tmp-section-gapBottom" id="contact">
+        <div class="container">
+            <!-- Start Section Title  -->
+            <div class="row justify-content-center">
+                <div class="col-lg-12">
+                    <div class="tmp-section-content mb--60 text-center">
+                        <div class="tmp-fsb tmp-scroll-trigger tmp-fade-in animation-order-1">
+                            <div class="border-left">
+                            </div>
+                            <div class="border-right">
+                            </div>
+                            <h2 class="h6 subtitle">
+                                تماس با من
+                            </h2>
+                        </div>
+                        <h2 class="tmp-section-title fw-bold mt-4 mb-4 tmp-scroll-trigger tmp-fade-in animation-order-2">
+                            تماس با من
+                        </h2>
+                        <p class="tmp-section-desc mx-auto tmp-scroll-trigger tmp-fade-in animation-order-3">
+                            تماس با من برای همکاری و مشاوره ی رایگان
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <!-- End Section Title  -->
+            <div class="row g-5">
+                <div class="col-lg-7 col-xl-8 invers-arrange-item">
+                    <div class="contact-form-style-1 tmp-four-side-border color-border-shape-secondary border-gap-40">
+                        <div class="tmp-left">
+                        </div>
+                        <div class="tmp-right">
+                        </div>
+                        <div class="tmp-bottom">
+                        </div>
+                        <div class="tmp-bottom-right">
+                        </div>
+                        <div class="inner text-start">
+                            <h3 class="title mb-5">
+                                به من پیام بده
+                            </h3>
+                            <form action="{% url 'home:contact' %}" class="contact-form" id="contact-form"
+                                  method="post">
+                                {% csrf_token %}
+                                <div class="row">
+                                    <div class="col-lg-6 mb--20">
+                                        <div class="form-group">
+                                            <input type="text" name="name" class="form-control" placeholder="نام شما"
+                                                   required>
+                                            <div class="text-danger small mt-1 error-name"></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 mb--30">
+                                        <div class="form-group">
+                                            <input type="text" name="phone" class="form-control" placeholder="تلفن شما"
+                                                   required>
+                                            <div class="text-danger small mt-1 error-phone"></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12 mb--30">
+                                        <div class="form-group">
+                                            <input type="email" name="email" class="form-control"
+                                                   placeholder="ایمیل شما" required>
+                                            <div class="text-danger small mt-1 error-email"></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12 mb--30">
+                                        <div class="form-group">
+                                            <input type="text" name="subject" class="form-control" placeholder="موضوع"
+                                                   required>
+                                            <div class="text-danger small mt-1 error-subject"></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12 mb--40">
+                                        <div class="form-group">
+                                            <textarea name="message" class="form-control padding-15"
+                                                      placeholder="پیام شما" required rows="10"></textarea>
+                                            <div class="text-danger small mt-1 error-message"></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12">
+                                        <div class="form-group">
+                                            <div class="contact-btn">
+                                                <button class="like-button tmp-btn btn-md hover-icon-reverse radius-round"
+                                                        type="submit">
+                                                        <span class="icon-reverse-wrapper">
+                                                            <span class="btn-text">ارسال پیام</span>
+                                                            <span class="btn-icon">
+                                                                <i class="fa-sharp fa-regular fa-arrow-left"></i>
+                                                            </span>
+                                                            <span class="btn-icon">
+                                                                <i class="fa-sharp fa-regular fa-arrow-left"></i>
+                                                            </span>
+                                                        </span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5 col-xl-4 invers-arrange-item contact-style-one-wrapper">
+                    <div class="tmp-four-side-border color-border-shape-secondary border-gap-40 right-info contact-address-style-1">
+                        <div class="tmp-left">
+                        </div>
+                        <div class="tmp-right">
+                        </div>
+                        <div class="tmp-bottom">
+                        </div>
+                        <div class="tmp-bottom-right">
+                        </div>
+                        <div class="contact-info">
+                            <div class="single-contact-info">
+                                <div class="icon mb-3">
+                                    <i class="fa-solid fa-headset">
+                                    </i>
+                                </div>
+                                <h4 class="h5 title mb-3">
+                                    پشتیبانی دریافت کنید
+                                </h4>
+                                <p class="text-small">
+                                    برای دریافت مشاوره ی رایگان و یا
+                                    <span>میت آنلاین</span>
+                                    با من تماس بگیرید
+                                </p>
+                                <div class="d-flex flex-column gap-1 mt-4">
+                                    <div class="tmp-action"><span>شماره تلفن:</span>
+                                        <a class="hover-moving-primary" href="tel:{{ profile.phone_number }}">
+                                            {{ profile.phone_number }}
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="single-contact-info">
+                                <div class="icon mb-3">
+                                    <i class="fa-solid fa-envelope">
+                                    </i>
+                                </div>
+                                <h5 class="title mb-3">
+                                    ارتباط با ایمیل
+                                </h5>
+                                <p class="text-small">
+                                    در صورت نیاز و یا مشاوره ی رایگان پیام ارسال کنید
+                                </p>
+                                <div class="d-flex flex-column gap-1 mt-4">
+                                    <div class="tmp-action"><span>آدرس ایمیل:</span>
+                                        <a class="hover-moving-primary" href="mailto:{{ profile.email }}">
+                                            {{ profile.email }}
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- contact section end -->
+
+{% endblock %}
+
+{% block extra_js %}
+    <script>
+        $(document).ready(function () {
+            $('#contact-form').on('submit', function (e) {
+                e.preventDefault();
+
+                $.ajax({
+                    url: $(this).attr('action'),
+                    type: 'POST',
+                    data: $(this).serialize(),
+                    success: function (response) {
+                        if (response.success) {
+                            $('#contact-form')[0].reset();
+                            $('.text-danger').empty();  // خالی کردن کامل
+                            // یا
+                            $('.text-danger').html(''); // پاک کردن محتوا
+
+                            Toastify({
+                                text: response.message,
+                                // ...
+                            }).showToast();
+                        }
+                    },
+                    error: function (xhr) {
+                        if (xhr.status === 400) {
+                            $('.text-danger').text('');
+                            var response = xhr.responseJSON;
+                            if (response && response.errors) {
+                                for (var field in response.errors) {
+                                    $('.error-' + field).text(response.errors[field]);
+                                }
+                            }
+                            Toastify({
+                                text: 'لطفا خطاها را اصلاح کنید',
+                                duration: 3000,
+                                gravity: "top",
+                                position: "left",
+                                style: {
+                                    background: "linear-gradient(135deg, #ff5f6d, #ffc371)",
+                                }
+                            }).showToast();
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+{% endblock %}

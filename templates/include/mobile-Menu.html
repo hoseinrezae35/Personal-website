@@ -1,0 +1,53 @@
+{% load static %}
+
+<div class="d-block d-xl-none">
+    <div class="tmp-popup-mobile-menu">
+        <div class="inner">
+            <div class="header-top">
+                <div class="logo">
+                    <a class="logo-area" href="{% url 'home:index' %}">
+                        <img alt="logo" class="logo-dark" src="{{ profile_tag.logo.url }}">
+                    </a>
+                </div>
+                <div class="close-menu">
+                    <button class="close-button tmp-round-action-btn">
+                        <i class="fa-sharp fa-light fa-xmark">
+                        </i>
+                    </button>
+                </div>
+            </div>
+            <ul class="tmp-mainmenu onepagenav-click">
+                <li>
+                    <a class="smoth-animation" href="#home">
+                        صفحه اصلی
+                    </a>
+                </li>
+                <li>
+                    <a class="smoth-animation" href="#service">
+                        خدمات
+                    </a>
+                </li>
+                <li>
+                    <a class="smoth-animation" href="#portfolio">
+                        نمونه کارها
+                    </a>
+                </li>
+                <li>
+                    <a class="smoth-animation" href="#resume">
+                        رزومه
+                    </a>
+                </li>
+                <li>
+                    <a class="smoth-animation" href="#blog">
+                        وبلاگ
+                    </a>
+                </li>
+                <li>
+                    <a class="smoth-animation" href="#contact">
+                        تماس بگیرید
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
